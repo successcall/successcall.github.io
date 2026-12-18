@@ -132,65 +132,88 @@
       -webkit-touch-callout: none;
     }
 
-    .center {
-      margin: 0;
+    #splash {
       position: absolute;
       top: 50%;
       left: 50%;
-      -ms-transform: translate(-50%, -50%);
       transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.3s ease-out;
+      z-index: 99999;
+      pointer-events: none;
     }
 
-    .contain {
+    .splash-img {
       display: block;
-      width: 100%;
-      height: 100%;
+      width: 370px;
+      height: 370px;
+      max-width: 90vw;
+      max-height: 90vw;
       object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
-    .stretch {
-      display: block;
-      width: 100%;
-      height: 100%;
+    .splash-loader-track {
+      width: 220px;
+      max-width: 80vw;
+      height: 4px;
+      margin-top: -50px;
+      background-color: rgba(255, 255, 255, 0.15);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
     }
 
-    .cover {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .bottom {
+    .splash-loader-bar {
       position: absolute;
-      bottom: 0;
-      left: 50%;
-      -ms-transform: translate(-50%, 0);
-      transform: translate(-50%, 0);
-    }
-
-    .bottomLeft {
-      position: absolute;
+      top: 0;
       bottom: 0;
       left: 0;
+      background: linear-gradient(90deg, #0B5D2B, #7EFF74);
+      border-radius: 4px;
+      animation: splash-loader-anim 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
 
-    .bottomRight {
-      position: absolute;
-      bottom: 0;
-      right: 0;
+    @keyframes splash-loader-anim {
+      0% {
+        left: -40%;
+        width: 40%;
+      }
+      50% {
+        left: 20%;
+        width: 60%;
+      }
+      100% {
+        left: 100%;
+        width: 40%;
+      }
+    }
+
+    /* Hide default Flutter web debug loader on top */
+    .flutter-loader {
+      display: none !important;
     }
   </style>
   <script id="splash-screen-script">
     function removeSplashFromWeb() {
-      document.getElementById("splash")?.remove();
+      var splash = document.getElementById("splash");
+      if (splash) {
+        splash.style.opacity = "0";
+        setTimeout(function() {
+          splash.remove();
+        }, 300);
+      }
       document.getElementById("splash-branding")?.remove();
       document.body.style.background = "transparent";
     }
   </script>
   <script>
     // App version - Update this with each deployment
-    window.APP_VERSION = '1792961098';
+    window.APP_VERSION = '1797587565';
 
     // Service worker is handled by service_worker_loader.js
     // No registration needed here to avoid conflicts
@@ -244,15 +267,20 @@
 </head>
 
 <body>
-  <picture id="splash">
-    <source
-      srcset="splash/img/light-1x.png 1x, splash/img/light-2x.png 2x, splash/img/light-3x.png 3x, splash/img/light-4x.png 4x"
-      media="(prefers-color-scheme: light)">
-    <source
-      srcset="splash/img/dark-1x.png 1x, splash/img/dark-2x.png 2x, splash/img/dark-3x.png 3x, splash/img/dark-4x.png 4x"
-      media="(prefers-color-scheme: dark)">
-    <img class="center" aria-hidden="true" src="splash/img/light-1x.png" alt="">
-  </picture>
+  <div id="splash">
+    <picture id="splash-logo">
+      <source
+        srcset="splash/img/light-1x.png 1x, splash/img/light-2x.png 2x, splash/img/light-3x.png 3x, splash/img/light-4x.png 4x"
+        media="(prefers-color-scheme: light)">
+      <source
+        srcset="splash/img/dark-1x.png 1x, splash/img/dark-2x.png 2x, splash/img/dark-3x.png 3x, splash/img/dark-4x.png 4x"
+        media="(prefers-color-scheme: dark)">
+      <img class="splash-img" aria-hidden="true" src="splash/img/light-1x.png" alt="Success Call">
+    </picture>
+    <div class="splash-loader-track">
+      <div class="splash-loader-bar"></div>
+    </div>
+  </div>
 
 
 
